@@ -1,11 +1,11 @@
 package com.example.myapplication;
 
-// השאירי כאן את שורת ה-package שלך
-
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -48,6 +48,15 @@ public class PreviewActivity extends AppCompatActivity {
         background.setColor(Color.parseColor(cardColor));
         background.setCornerRadius(32);
         findViewById(R.id.card).setBackground(background);
+
+        // לחיצה מחליפה בין פעיל (ירוק) ללא פעיל (אדום)
+        Button btnStatus = findViewById(R.id.btnStatus);
+        btnStatus.setOnClickListener(v -> {
+            boolean wasActive = btnStatus.getText().toString().equals("ACTIVE");
+            btnStatus.setText(wasActive ? "NOT ACTIVE" : "ACTIVE");
+            int color = Color.parseColor(wasActive ? "#C0392B" : "#4C9A5B");
+            btnStatus.setBackgroundTintList(ColorStateList.valueOf(color));
+        });
 
         // חזרה למסך הראשון, הנתונים נשמרים
         findViewById(R.id.btnEdit).setOnClickListener(v -> finish());

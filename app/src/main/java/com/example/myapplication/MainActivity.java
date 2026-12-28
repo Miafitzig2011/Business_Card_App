@@ -1,11 +1,12 @@
 package com.example.myapplication;
 
-// השאירי כאן את שורת ה-package שלך
-
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.RadioGroup;
 
@@ -26,13 +27,23 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         ImageView imgAvatar = findViewById(R.id.imgAvatar);
-        Button btnPrev = findViewById(R.id.btnPrev);
-        Button btnNext = findViewById(R.id.btnNext);
+        ImageButton btnPrev = findViewById(R.id.btnPrev);
+        ImageButton btnNext = findViewById(R.id.btnNext);
         Button btnCreate = findViewById(R.id.btnCreate);
         EditText etName = findViewById(R.id.etName);
         EditText etRole = findViewById(R.id.etRole);
         RadioGroup rgStyle = findViewById(R.id.rgStyle);
         SwitchCompat swDark = findViewById(R.id.swDark);
+
+        // רקע עגול אפור לכפתורי החצים
+        GradientDrawable btnPrevCircle = new GradientDrawable();
+        btnPrevCircle.setShape(GradientDrawable.OVAL);
+        btnPrevCircle.setColor(Color.LTGRAY);
+        btnPrev.setBackground(btnPrevCircle);
+        GradientDrawable btnNextCircle = new GradientDrawable();
+        btnNextCircle.setShape(GradientDrawable.OVAL);
+        btnNextCircle.setColor(Color.LTGRAY);
+        btnNext.setBackground(btnNextCircle);
 
         btnNext.setOnClickListener(v -> {
             index = (index + 1) % images.length;

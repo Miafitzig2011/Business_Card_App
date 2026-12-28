@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -45,21 +46,38 @@
             android:text="STATUS"
             android:textColor="#CCCCCC" />
 
-        <TextView
+        <Button
+            android:id="@+id/btnStatus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="#4C9A5B"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="4dp"
             android:text="ACTIVE"
-            android:textColor="#FFFFFF" />
+            android:textColor="#FFFFFF"
+            app:backgroundTint="#4C9A5B"
+            app:cornerRadius="4dp" />
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnEdit"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="32dp"
-        android:text="← EDIT" />
+        android:gravity="center_vertical"
+        android:layoutDirection="ltr"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnEdit"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="Edit"
+            android:rotation="180"
+            android:src="@android:drawable/ic_media_play" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="EDIT"
+            android:textColor="#808080" />
+    </LinearLayout>
 </LinearLayout>
